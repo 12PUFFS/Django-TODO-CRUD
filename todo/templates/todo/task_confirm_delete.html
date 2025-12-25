@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Удалить задачу</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f5f5f5; }
+        .container { max-width: 500px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #333; }
+        .warning { background: #fff3cd; border: 1px solid #ffeaa7; padding: 15px; border-radius: 4px; margin: 20px 0; }
+        .task-info { background: #f8f9fa; padding: 15px; border-radius: 4px; margin: 15px 0; }
+        .form-actions { margin-top: 20px; }
+        .btn { padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn-delete { background: #f44336; color: white; }
+        .btn-cancel { background: #6c757d; color: white; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗑️ Удалить задачу</h1>
+        
+        <div class="warning">
+            ⚠️ <strong>Внимание!</strong> Вы уверены, что хотите удалить эту задачу?
+        </div>
+        
+        <div class="task-info">
+            <strong>{{ task.title }}</strong><br>
+            {% if task.description %}
+                <small>{{ task.description|truncatechars:50 }}</small><br>
+            {% endif %}
+            <small>Создано: {{ task.created_at|date:"d.m.Y H:i" }}</small>
+        </div>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-actions">
+                <button type="submit" class="btn btn-delete">✅ Да, удалить</button>
+                <a href="{% url 'task_list' %}" class="btn btn-cancel">❌ Отмена</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
